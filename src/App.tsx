@@ -29,7 +29,6 @@ function App() {
   const [file, setFile] = useState<File | null>(null);
   const [prompt, setPrompt] = useState("");
   const [summary, setSummary] = useState("");
-  const [transcript, setTranscript] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -77,7 +76,6 @@ function App() {
       const data = await res.json();
       if (data.summary) {
         setSummary(data.summary);
-        setTranscript(data.transcript);
       } else {
         setError(data.error || "Failed to generate summary.");
       }
@@ -159,7 +157,7 @@ function App() {
                 <tbody>
                   {tableData.map((row, i) => (
                     <tr key={i}>
-                      {tableHeaders.map((h, j) => (
+                      {tableHeaders.map((h) => (
                         <td key={h} className="border px-2 py-1">
                           <input
                             type="text"
